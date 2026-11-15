@@ -1,0 +1,172 @@
+annotations: []
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: default
+        content: System Bridge
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: Ubuntu VM
+    node_definition: external_connector
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -160
+    y: -40
+    interfaces:
+      - id: i0
+        label: port
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 5639 bytes\n\
+          !\n! Last configuration change at 15:48:55 UTC Sun Nov 15 2026\n!\nversion\
+          \ 17.18\nservice timestamps debug datetime msec\nservice timestamps log\
+          \ datetime msec\nplatform qfp utilization monitor load 80\nplatform sslvpn\
+          \ use-pd\nplatform console serial\n!\nhostname C8000V\n!\nboot-start-marker\n\
+          boot-end-marker\n!\n!\nno logging console\nno aaa new-model\n!\n!\n!\n!\n\
+          !\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\nlogin on-success log\n!\n!\nsubscriber\
+          \ templating\n!\n!\n!\ncrypto pki trustpoint SLA-TrustPoint\n enrollment\
+          \ pkcs12\n revocation-check crl\n hash sha512\n!\ncrypto pki trustpoint\
+          \ TP-self-signed-3252629144\n enrollment selfsigned\n subject-name cn=IOS-Self-Signed-Certificate-3252629144\n\
+          \ revocation-check none\n rsakeypair TP-self-signed-3252629144\n hash sha512\n\
+          !\n!\ncrypto pki certificate chain SLA-TrustPoint\n certificate ca 01\n\
+          \  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030\n\
+          \  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317 43697363\n\
+          \  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533 30313934\n\
+          \  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355 040A1305\n\
+          \  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73 696E6720\n\
+          \  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382 010F0030\n\
+          \  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D\n\
+          \  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520\n\
+          \  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE\n\
+          \  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC\n\
+          \  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188\n\
+          \  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7\n\
+          \  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191\n\
+          \  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44\n\
+          \  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04 04030201\n\
+          \  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604 1449DC85\n\
+          \  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500\n\
+          \  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905\n\
+          \  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B\n\
+          \  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8\n\
+          \  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C\n\
+          \  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B\n\
+          \  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678\n\
+          \  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB\n\
+          \  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0\n\
+          \  D697DF7F 28\n  \tquit\ncrypto pki certificate chain TP-self-signed-3252629144\n\
+          \ certificate self-signed 01\n  30820330 30820218 A0030201 02020101 300D0609\
+          \ 2A864886 F70D0101 0D050030\n  31312F30 2D060355 04030C26 494F532D 53656C66\
+          \ 2D536967 6E65642D 43657274\n  69666963 6174652D 33323532 36323931 3434301E\
+          \ 170D3236 31313135 31343130\n  31365A17 0D333631 31313431 34313031 365A3031\
+          \ 312F302D 06035504 030C2649\n  4F532D53 656C662D 5369676E 65642D43 65727469\
+          \ 66696361 74652D33 32353236\n  32393134 34308201 22300D06 092A8648 86F70D01\
+          \ 01010500 0382010F 00308201\n  0A028201 0100E098 90000A09 F94F77CF 5C79CE03\
+          \ 63CD76BE E9239BE7 C92DE92D\n  439AC560 EAA43FA1 EEA1D7C9 F1129182 5B7C3924\
+          \ 683644A0 90769463 EA044C63\n  BA3471E5 28150A9D CF0FB8BE FD54FE41 27F33C8F\
+          \ F8561714 293667D9 4D139CC9\n  C40B9020 4987F587 8DA7340D F2B1F101 F4F18C7B\
+          \ 75EB138B 1A7F8741 7E7D18F5\n  98B79F6E 1F6B050D 9532420F 024D5ED6 A567FB4D\
+          \ 0BB0A6A5 98DF9990 D39D0BEF\n  39603B9F FE527449 9E72292F 1CC8BDEB EDBBE259\
+          \ FD1D9555 EF53D669 E853DE09\n  1523DBCF A16FC098 9E4AECFE 619E357A 0F6031D1\
+          \ EEBBCC84 F4141F9B 52FB968C\n  874DA0C8 0DB64AB1 A472CA19 480F8437 957ACBFC\
+          \ 374A6A89 23CD7FCF 9B19EF69\n  F4A89FA4 46930203 010001A3 53305130 1D060355\
+          \ 1D0E0416 041433C4 57543066\n  7D04687A F055C910 F7F16CB9 ECF6301F 0603551D\
+          \ 23041830 16801433 C4575430\n  667D0468 7AF055C9 10F7F16C B9ECF630 0F060355\
+          \ 1D130101 FF040530 030101FF\n  300D0609 2A864886 F70D0101 0D050003 82010100\
+          \ 4B7E03F0 5E58C7F8 DE841FE1\n  17054F6A F4DA1BCC 287D4B06 AA583CD2 DF2E7464\
+          \ 27A7E341 BBEB5D8F 6D755D7A\n  2CF37270 E2E28816 841033AC A7DAE2A0 2B4589EF\
+          \ 1CE5D749 3C0F9693 A1380906\n  06CA5424 A605BAC3 7B9C2A48 B6AFB595 47E1C400\
+          \ 9A0C5787 379250E6 D1ED04CE\n  857BA6DA 3F508FC1 8C099E1E DC17E686 1EE1EF23\
+          \ 604C859D 72779824 E7B6FE81\n  410C0305 9CB616DA 82391E2B 18F6980F A2D78B2E\
+          \ 73C519CA 87D9006D E688E930\n  CB287B94 A8F54A4A EA97E0D4 FF3B4C37 A5606995\
+          \ C93CC040 7D3747DA 0D7BBB09\n  646318E6 94CD3E3E 33D547CF 81F3F8C5 0A58A50D\
+          \ E968EDFF 70766B34 633FCAEE\n  C14E4FEB 63AAEDBE 4962B2A3 38D2534D 263F0DBD\n\
+          \  \tquit\n!\n!\nlicense udi pid C8000V sn 9VB7XAPX9NJ\nmemory free low-watermark\
+          \ processor 203647\ndiagnostic bootup level minimal\n!\n!\n!\nusername admin\
+          \ privilege 15 secret 9 $9$g6pqUymtvs1PJU$QKD10ElSB76NU5ZvJ3j.8fmD9vxfiL65bJor3OhBDfg\n\
+          !\nredundancy\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\ninterface Loopback0\n ip address\
+          \ 1.1.1.1 255.255.255.255\n!\ninterface GigabitEthernet1\n ip address dhcp\n\
+          \ negotiation auto\n!\ninterface GigabitEthernet2\n no ip address\n shutdown\n\
+          \ negotiation auto\n!\ninterface GigabitEthernet3\n no ip address\n shutdown\n\
+          \ negotiation auto\n!\ninterface GigabitEthernet4\n no ip address\n shutdown\n\
+          \ negotiation auto\n!\nip forward-protocol nd\n!\nno ip http server\nip\
+          \ http authentication local\nip http secure-server\nip ssh bulk-mode 131072\n\
+          !\n!\n!\ncontrol-plane\n!\n!\nline con 0\n exec-timeout 0 0\n activation-character\
+          \ 13\n stopbits 1\nline aux 0\n activation-character 13\nline vty 0 4\n\
+          \ exec-timeout 0 0\n activation-character 13\n login\n transport input ssh\n\
+          !\n!\n!\n!\n!\n!\n!\nrestconf\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: C8000V
+    node_definition: cat8000v
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 80
+    y: -40
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+links:
+  - id: l0
+    n1: n0
+    n2: n1
+    i1: i0
+    i2: i1
+    conditioning: {}
+    label: Ubuntu VM-port<->C8000V-GigabitEthernet1
+lab:
+  description: ''
+  notes: ''
+  title: RESTCONF Lab
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1
