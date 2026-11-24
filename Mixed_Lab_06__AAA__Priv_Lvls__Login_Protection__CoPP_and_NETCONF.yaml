@@ -1,0 +1,448 @@
+annotations: []
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 6805 bytes\n\
+          !\n! Last configuration change at 10:59:04 UTC Tue Nov 24 2026\n!\nversion\
+          \ 17.18\nservice timestamps debug datetime msec\nservice timestamps log\
+          \ datetime msec\nplatform qfp utilization monitor load 80\nplatform sslvpn\
+          \ use-pd\nplatform console serial\n!\nhostname EDGE\n!\nboot-start-marker\n\
+          boot-end-marker\n!\n!\nno logging console\naaa new-model\n!\n!\naaa authentication\
+          \ login default local\naaa authentication login VTY local\naaa authentication\
+          \ login CONSOLE local\naaa authorization exec default local\naaa authorization\
+          \ exec VTY local\n!\n!\naaa session-id common\n!\n!\n!\n!\n!\n!\n!\n!\n\
+          !\n!\n!\n!\nip domain name lab.com\n!\n!\n!\nlogin on-success log\n!\n!\n\
+          subscriber templating\n!\n!\n!\ncrypto pki trustpoint SLA-TrustPoint\n enrollment\
+          \ pkcs12\n revocation-check crl\n hash sha512\n!\ncrypto pki trustpoint\
+          \ TP-self-signed-1165599702\n enrollment selfsigned\n subject-name cn=IOS-Self-Signed-Certificate-1165599702\n\
+          \ revocation-check none\n rsakeypair TP-self-signed-1165599702\n hash sha512\n\
+          !\n!\ncrypto pki certificate chain SLA-TrustPoint\n certificate ca 01\n\
+          \  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030\n\
+          \  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317 43697363\n\
+          \  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533 30313934\n\
+          \  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355 040A1305\n\
+          \  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73 696E6720\n\
+          \  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382 010F0030\n\
+          \  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D\n\
+          \  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520\n\
+          \  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE\n\
+          \  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC\n\
+          \  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188\n\
+          \  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7\n\
+          \  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191\n\
+          \  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44\n\
+          \  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04 04030201\n\
+          \  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604 1449DC85\n\
+          \  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500\n\
+          \  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905\n\
+          \  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B\n\
+          \  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8\n\
+          \  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C\n\
+          \  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B\n\
+          \  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678\n\
+          \  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB\n\
+          \  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0\n\
+          \  D697DF7F 28\n  \tquit\ncrypto pki certificate chain TP-self-signed-1165599702\n\
+          \ certificate self-signed 01\n  30820330 30820218 A0030201 02020101 300D0609\
+          \ 2A864886 F70D0101 0D050030\n  31312F30 2D060355 04030C26 494F532D 53656C66\
+          \ 2D536967 6E65642D 43657274\n  69666963 6174652D 31313635 35393937 3032301E\
+          \ 170D3236 31313234 31303437\n  35315A17 0D333631 31323331 30343735 315A3031\
+          \ 312F302D 06035504 030C2649\n  4F532D53 656C662D 5369676E 65642D43 65727469\
+          \ 66696361 74652D31 31363535\n  39393730 32308201 22300D06 092A8648 86F70D01\
+          \ 01010500 0382010F 00308201\n  0A028201 010094A2 A6A03CD6 07A1868F CC2C1CB4\
+          \ 7C1B6A0A D2E52638 FCCF0DF3\n  4CAC3DF5 6C8341C1 DD4AC3A8 B4167176 9302268C\
+          \ 5CA0A0AE 83FE6563 58292F29\n  E885ED52 5CB43020 2E705908 151DF060 6679C14E\
+          \ D0E31A45 B3863F79 40B40B8B\n  0200CBF9 58DAFBD1 5D0FF706 3BCE93D5 6804044B\
+          \ 9371ED3D F18AFE01 AC109E7B\n  943510EE 003EBBF9 27F39F7D 63C4C190 7281B4C6\
+          \ F994DFB9 9585E915 A756D479\n  14841C34 3A75C289 745B952C D0980454 512E74A7\
+          \ 94D3D02E CA9B6794 BAA96E55\n  506E45F0 0CDB2346 5467626A 5D73D4A8 ED19E302\
+          \ 061AA861 0ADD8BC6 1215D16D\n  CA3337EF 180071FC 22E1FF98 122A4E51 375501D3\
+          \ B7F0031F 170E0AC5 7B8C6B6D\n  B7D3F3C3 2E350203 010001A3 53305130 1D060355\
+          \ 1D0E0416 041401FF 1F049B1E\n  58F105FA 100C3BF7 28B0F8D4 75A0301F 0603551D\
+          \ 23041830 16801401 FF1F049B\n  1E58F105 FA100C3B F728B0F8 D475A030 0F060355\
+          \ 1D130101 FF040530 030101FF\n  300D0609 2A864886 F70D0101 0D050003 82010100\
+          \ 62FA3D02 65C047C7 A4F8A63C\n  0661AF4A FE2FC7CA B9ECE9FC E98D0845 FE3E4E0B\
+          \ 2B7FB961 270196CB 96C3F75B\n  E41EAD84 F8C3E017 FA45072E 01EC9F1F 35F5ED4F\
+          \ 532C7521 AFFF356E 9B73E73D\n  A03C3F6B 5554174E 040F3801 B17577ED E5046DA6\
+          \ 1AA5F33E 052F8572 364D21AE\n  7C97B237 6B13B08B B82D510A F00F4A0C B24F17E7\
+          \ 7D0E5E62 E5200AFB 93FDA867\n  4EABE641 DEC2C4D9 1F21D1E9 7F4B7650 1EEF2FC4\
+          \ 932B7CE8 4BB1995D 87B85A8E\n  E96FA698 6D0F742A AEE6E98A F72D41BE 29C79A98\
+          \ EB45C488 57D8FC8D 90B694D3\n  37DF455B C43105EE 7910DD1E C7A8E977 018E5DA5\
+          \ 50A19106 C381C214 EA998618\n  DA0D665D 091A6C1F 99A025C4 6026AC8A A83A0DC0\n\
+          \  \tquit\n!\n!\nlicense udi pid C8000V sn 9ZDTWP23T58\nmemory free low-watermark\
+          \ processor 203647\ndiagnostic bootup level minimal\n!\n!\n!\n!\nusername\
+          \ admin privilege 15 secret 9 $9$NR/1ZXE25ZHXrk$BH6p9oN.nWahEXpIH1Fn4fXHDk/qjzlsOvrwX2Buq3Q\n\
+          username helpdesk privilege 5 secret 9 $9$Nl.5uPKrlk3KFk$.r7GqEVz7g1tbh0SvO54x3M82iiV.I45ZFLgkQt7mVQ\n\
+          !\nredundancy\n!\n!\n!\n!\n!\n!\nclass-map match-all ICMP\n match access-group\
+          \ name ICMP\nclass-map match-all SSH_NETCONF\n match access-group name SSH_NETCONF\n\
+          !\npolicy-map CPP\n class ICMP\n  police 32000 conform-action transmit \
+          \ exceed-action drop\n class SSH_NETCONF\n!\n!\n!\n!\n!\n!\ninterface GigabitEthernet1\n\
+          \ ip address dhcp\n negotiation auto\n!\ninterface GigabitEthernet2\n ip\
+          \ address 10.1.1.1 255.255.255.0\n negotiation auto\n!\ninterface GigabitEthernet3\n\
+          \ no ip address\n shutdown\n negotiation auto\n!\ninterface GigabitEthernet4\n\
+          \ no ip address\n shutdown\n negotiation auto\n!\nip forward-protocol nd\n\
+          !\nno ip http server\nip http secure-server\nip ssh bulk-mode 131072\n!\n\
+          ip access-list standard PROTECT\n 10 permit 10.1.1.10\n!\nip access-list\
+          \ extended ICMP\n 10 permit icmp any any\nip access-list extended NETCONF_SSH\n\
+          \ 10 permit tcp any any eq 22\n 20 permit tcp any any eq 830\n!\n!\n!\n\
+          !\ncontrol-plane\n service-policy input CPP\n!\nprivilege interface level\
+          \ 5 shutdown\nprivilege configure level 5 interface\nprivilege exec level\
+          \ 5 configure terminal\nprivilege exec level 5 configure\nprivilege exec\
+          \ level 5 show ip interface brief\nprivilege exec level 5 show ip interface\n\
+          privilege exec level 5 show ip\nprivilege exec level 5 show interfaces\n\
+          privilege exec level 5 show\n!\nline con 0\n exec-timeout 0 0\n activation-character\
+          \ 13\n login authentication CONSOLE\n stopbits 1\nline aux 0\n activation-character\
+          \ 13\nline vty 0 4\n access-class PROTECT in\n exec-timeout 0 0\n activation-character\
+          \ 13\n authorization exec VTY\n login authentication VTY\n transport input\
+          \ ssh\n!\n!\n!\n!\n!\n!\n!\nnetconf-yang\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: EDGE
+    node_definition: cat8000v
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -40
+    y: -40
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 2677 bytes
+          !
+          ! Last configuration change at 10:58:57 UTC Tue Nov 24 2026
+          !
+          version 15.2
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          service compress-config
+          !
+          hostname SW1
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          !
+          no aaa new-model
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          ip cef
+          no ipv6 cef
+          !
+          !
+          !
+          spanning-tree mode pvst
+          spanning-tree extend system-id
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface GigabitEthernet0/0
+           negotiation auto
+          !
+          interface GigabitEthernet0/1
+           negotiation auto
+          !
+          interface GigabitEthernet0/2
+           negotiation auto
+          !
+          interface GigabitEthernet0/3
+           negotiation auto
+          !
+          ip forward-protocol nd
+          !
+          ip http server
+          ip http secure-server
+          !
+          ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+          ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+          !
+          !
+          !
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^C
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          banner incoming ^C
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          banner login ^C
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          !
+          line con 0
+           exec-timeout 0 0
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+          !
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: SW1
+    node_definition: iosvl2
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -40
+    y: 120
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: ADMIN
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          ssh_authorized_keys:
+            - your-ssh-pubkey-line-goes-here
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: ADMIN
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -160
+    y: 280
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: USER
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          ssh_authorized_keys:
+            - your-ssh-pubkey-line-goes-here
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: USER
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 80
+    y: 280
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: default
+        content: System Bridge
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: ext-conn-0
+    node_definition: external_connector
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -240
+    y: -40
+    interfaces:
+      - id: i0
+        label: port
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n4
+    n2: n0
+    i1: i0
+    i2: i1
+    conditioning: {}
+    label: ext-conn-0-port<->cat8000v-0-GigabitEthernet1
+  - id: l1
+    n1: n1
+    n2: n0
+    i1: i1
+    i2: i2
+    conditioning: {}
+    label: SW1-GigabitEthernet0/0<->EDGE-GigabitEthernet2
+  - id: l2
+    n1: n2
+    n2: n1
+    i1: i0
+    i2: i2
+    conditioning: {}
+    label: ADMIN-ens2<->SW1-GigabitEthernet0/1
+  - id: l3
+    n1: n3
+    n2: n1
+    i1: i0
+    i2: i3
+    conditioning: {}
+    label: USER-ens2<->SW1-GigabitEthernet0/2
+lab:
+  description: ''
+  notes: ''
+  title: 'Mixed Lab 06: AAA, Priv Lvls, Login Protection, CoPP and NETCONF'
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1
