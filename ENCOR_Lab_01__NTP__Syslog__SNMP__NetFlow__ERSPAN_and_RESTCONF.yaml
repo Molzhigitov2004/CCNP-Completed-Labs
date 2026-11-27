@@ -1,0 +1,441 @@
+annotations: []
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: default
+        content: System Bridge
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: VM_UBUNTU
+    node_definition: external_connector
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -320
+    y: 40
+    interfaces:
+      - id: i0
+        label: port
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: iosxe_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 6874 bytes\n\
+          !\n! Last configuration change at 09:28:01 UTC Thu Nov 26 2026 by admin\n\
+          ! NVRAM config last updated at 09:27:51 UTC Thu Nov 26 2026 by admin\n!\n\
+          version 17.18\nservice timestamps debug datetime msec\nservice timestamps\
+          \ log datetime msec\nplatform qfp utilization monitor load 80\nplatform\
+          \ sslvpn use-pd\nplatform console serial\n!\nhostname R1_CAT8000V\n!\nboot-start-marker\n\
+          boot-end-marker\n!\n!\nno logging console\naaa new-model\n!\n!\naaa authentication\
+          \ login default local\naaa authorization exec default local\n!\n!\naaa session-id\
+          \ common\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\nlogin on-success\
+          \ log\n!\n!\nsubscriber templating\n!\nflow record RECORDER\n match ipv4\
+          \ source address\n match ipv4 destination address\n match transport source-port\n\
+          \ match transport destination-port\n match ipv4 protocol\n collect counter\
+          \ packets\n collect counter bytes\n!\n!\nflow exporter EXPORTER\n destination\
+          \ 192.168.197.134\n source Loopback0\n transport udp 2055\n!\n!\nflow monitor\
+          \ MONITOR\n exporter EXPORTER\n cache timeout active 60\n record RECORDER\n\
+          !\n!\n!\n!\ncrypto pki trustpoint SLA-TrustPoint\n enrollment pkcs12\n revocation-check\
+          \ crl\n hash sha512\n!\ncrypto pki trustpoint TP-self-signed-862486703\n\
+          \ enrollment selfsigned\n subject-name cn=IOS-Self-Signed-Certificate-862486703\n\
+          \ revocation-check none\n rsakeypair TP-self-signed-862486703\n hash sha512\n\
+          !\n!\ncrypto pki certificate chain SLA-TrustPoint\n certificate ca 01\n\
+          \  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030\n\
+          \  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317 43697363\n\
+          \  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533 30313934\n\
+          \  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355 040A1305\n\
+          \  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73 696E6720\n\
+          \  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382 010F0030\n\
+          \  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D\n\
+          \  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520\n\
+          \  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE\n\
+          \  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC\n\
+          \  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188\n\
+          \  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7\n\
+          \  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191\n\
+          \  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44\n\
+          \  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04 04030201\n\
+          \  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604 1449DC85\n\
+          \  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500\n\
+          \  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905\n\
+          \  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B\n\
+          \  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8\n\
+          \  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C\n\
+          \  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B\n\
+          \  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678\n\
+          \  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB\n\
+          \  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0\n\
+          \  D697DF7F 28\n  \tquit\ncrypto pki certificate chain TP-self-signed-862486703\n\
+          \ certificate self-signed 01\n  3082032E 30820216 A0030201 02020101 300D0609\
+          \ 2A864886 F70D0101 0D050030\n  30312E30 2C060355 04030C25 494F532D 53656C66\
+          \ 2D536967 6E65642D 43657274\n  69666963 6174652D 38363234 38363730 33301E17\
+          \ 0D323631 31323630 39303532\n  345A170D 33363131 32353039 30353234 5A303031\
+          \ 2E302C06 03550403 0C25494F\n  532D5365 6C662D53 69676E65 642D4365 72746966\
+          \ 69636174 652D3836 32343836\n  37303330 82012230 0D06092A 864886F7 0D010101\
+          \ 05000382 010F0030 82010A02\n  82010100 9DAB9D26 9048B927 94FDB1F2 10B232FC\
+          \ EEA6274F 40A719A4 D7E29136\n  8242D374 41E14E72 6C7FD73A 273B08DE 2F99599A\
+          \ EA5A3A28 F89AE5D3 17E4CFB2\n  C4A6636C 821D87C6 ED1A9F6E 4B973D8C 37445D47\
+          \ EE241030 997EF904 E1283401\n  D40A9214 77709878 57548B76 15AE0C00 F996DAB5\
+          \ 30EA137A DAD145A0 B0FEBB0E\n  9B171006 E8B80591 B6CDF7F8 E2D48FE1 0D50184A\
+          \ 6BCE21FF 26D6AE5C 2EDEFD10\n  130AF909 F0875BC5 61624EB9 878EB2FC 5E614AFA\
+          \ E977EB9F 60391F7E 64C135FE\n  5CB30DD7 5E352289 BE94DECE 06CACE50 38A04DAB\
+          \ FD4DE754 539C0516 BAA6C100\n  0EECE243 96126532 1C3DD91C 19DEDA2A 2FD26BF6\
+          \ 6EE13CF8 31FB9D6D A43C9148\n  D80B1C05 02030100 01A35330 51301D06 03551D0E\
+          \ 04160414 D87DC9F8 F14B308B\n  A547F89E C6380648 D12CC538 301F0603 551D2304\
+          \ 18301680 14D87DC9 F8F14B30\n  8BA547F8 9EC63806 48D12CC5 38300F06 03551D13\
+          \ 0101FF04 05300301 01FF300D\n  06092A86 4886F70D 01010D05 00038201 010062C0\
+          \ 6069778C 7F665E63 C9992718\n  84EA7A48 D271553F 3B9835B3 223606D1 9BD0CEF5\
+          \ 9F556E08 7295ABD2 8541D4A1\n  36CA795A DFAF88EB 5D8DAF4A C45CB785 1D3205BB\
+          \ A06B83FE F694D77C 6F566E2B\n  B07993D7 E583A373 F5069319 4D2A0AF0 506E9C6E\
+          \ E8147E08 69793C0F F16846C6\n  8BE2E2E3 38BB5F85 05CC7765 304FE4B1 6A2F1980\
+          \ 1CBC3059 47C43B07 1A1E3A29\n  41CA166F 05C36F86 0C9259EF 5E62F20D E717D405\
+          \ 7158FF60 2B8F3C64 C080EBDC\n  E25D3EFD 27D8071A 07EDC9B8 67EDFE06 82B7C5D2\
+          \ AAC9E1A8 131D7423 51C70F72\n  897E7980 DFB3C436 EB342825 8C60E4C5 F46A39E0\
+          \ 87DE93BB 8E4BC616 CC91F9BE\n  2C9771A5 34F5CCDB 40CFB6D7 3C2681F9 4B00\n\
+          \  \tquit\n!\n!\nlicense udi pid C8000V sn 93TCSGSTVRK\nmemory free low-watermark\
+          \ processor 203647\ndiagnostic bootup level minimal\n!\n!\n!\n!\nusername\
+          \ admin privilege 15 secret 9 $9$fUVw90hV0PLHL.$i6SLLC9xfLXYAOBJiIwDicYLT6n5lYRoYxrL304NGSA\n\
+          !\nredundancy\n!\n!\n!\n!\n!\n!\n!\n!\n!\n!\ninterface Loopback0\n ip address\
+          \ 1.1.1.1 255.255.255.255\n!\ninterface GigabitEthernet1\n ip address dhcp\n\
+          \ negotiation auto\n!\ninterface GigabitEthernet2\n description LAN - set\
+          \ by RESTCONF\n ip address 10.0.12.1 255.255.255.252\n negotiation auto\n\
+          !\ninterface GigabitEthernet3\n ip flow monitor MONITOR input\n ip address\
+          \ 192.168.10.1 255.255.255.0\n negotiation auto\n!\ninterface GigabitEthernet4\n\
+          \ no ip address\n negotiation auto\n!\nip forward-protocol nd\n!\nno ip\
+          \ http server\nip http secure-server\nip route 0.0.0.0 0.0.0.0 10.0.12.2\n\
+          ip ssh bulk-mode 131072\n!\nlogging trap notifications\nlogging source-interface\
+          \ Loopback0\nlogging host 192.168.197.134\nsnmp-server group NMSGROUP v3\
+          \ priv\nsnmp-server trap-source Loopback0\nsnmp-server enable traps snmp\
+          \ linkdown linkup\nsnmp-server host 192.168.197.134 version 3 priv NMSUSER\n\
+          !\n!\n!\n!\ncontrol-plane\n!\n!\nline con 0\n exec-timeout 0 0\n activation-character\
+          \ 13\n stopbits 1\nline aux 0\n activation-character 13\nline vty 0 4\n\
+          \ exec-timeout 0 0\n activation-character 13\n transport input ssh\n!\n\
+          !\nmonitor session 10 type erspan-source\n description SOURCE\n source interface\
+          \ Gi2\n destination\n  erspan-id 10\n  mtu 1464\n  ip address 192.168.197.134\n\
+          \  origin ip address 1.1.1.1\n!\n!\nntp authentication-key 1 md5 047828283F\
+          \ 7\nntp authenticate\nntp trusted-key 1\nntp server 2.2.2.2 key 1 prefer\
+          \ source Loopback0\n!\n!\n!\n!\n!\n!\nrestconf\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: R1_CAT8000V
+    node_definition: cat8000v
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -80
+    y: 40
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet1
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet2
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet3
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet4
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 3355 bytes
+          !
+          ! Last configuration change at 09:28:03 UTC Thu Nov 26 2026
+          ! NVRAM config last updated at 09:27:54 UTC Thu Nov 26 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          !
+          hostname R2
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          ip cef
+          no ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface Loopback0
+           ip address 2.2.2.2 255.255.255.255
+          !
+          interface GigabitEthernet0/0
+           ip address 10.0.12.2 255.255.255.252
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/1
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          ip route 1.1.1.1 255.255.255.255 10.0.12.1
+          ip route 192.168.10.0 255.255.255.0 10.0.12.1
+          !
+          ipv6 ioam timestamp
+          !
+          !
+          access-list 101 permit icmp host 192.168.10.10 host 2.2.2.2 echo
+          !
+          control-plane
+          !
+          banner exec ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+           transport input none
+          !
+          no scheduler allocate
+          ntp authentication-key 1 md5 0130252A6B 7
+          ntp authenticate
+          ntp trusted-key 1
+          ntp master 3
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: R2
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 120
+    y: 40
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: user-data
+        content: |-
+          #cloud-config
+          hostname: HOST
+          manage_etc_hosts: True
+          system_info:
+            default_user:
+              name: cisco
+          password: cisco
+          chpasswd: { expire: False }
+          ssh_pwauth: True
+          ssh_authorized_keys:
+            - your-ssh-pubkey-line-goes-here
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: HOST
+    node_definition: ubuntu
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -80
+    y: 240
+    interfaces:
+      - id: i0
+        label: ens2
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n0
+    n2: n1
+    i1: i0
+    i2: i1
+    conditioning: {}
+    label: VM_UBUNTU-port<->R1_CAT8000V-GigabitEthernet1
+  - id: l1
+    n1: n2
+    n2: n1
+    i1: i1
+    i2: i2
+    conditioning: {}
+    label: R2-GigabitEthernet0/0<->R1_CAT8000V-GigabitEthernet2
+  - id: l2
+    n1: n3
+    n2: n1
+    i1: i0
+    i2: i3
+    conditioning: {}
+    label: HOST-ens2<->R1_CAT8000V-GigabitEthernet3
+lab:
+  description: ''
+  notes: ''
+  title: 'ENCOR Lab 01: NTP, Syslog, SNMP, NetFlow, ERSPAN and RESTCONF'
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1
