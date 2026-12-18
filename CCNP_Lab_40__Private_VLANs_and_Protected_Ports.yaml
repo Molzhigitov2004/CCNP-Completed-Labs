@@ -1,0 +1,984 @@
+annotations: []
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 2145 bytes
+          !
+          ! Last configuration change at 11:22:56 UTC Thu Dec 17 2026
+          !
+          version 17.18
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          !
+          hostname DSW1
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          no aaa new-model
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          ip audit notify log
+          ip audit po max-events 100
+          ip cef
+          login on-success log
+          no ipv6 cef
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          vtp mode transparent
+          !
+          !
+          !
+          !
+          memory free low-watermark processor 79236
+          !
+          !
+          spanning-tree mode rapid-pvst
+          spanning-tree extend system-id
+          spanning-tree vlan 100 priority 24576
+          !
+          !
+          vlan internal allocation policy ascending
+          !
+          vlan 60
+           name KIOSK
+          !
+          vlan 100
+           name FLOOR
+            private-vlan primary
+            private-vlan association 101-103
+          !
+          vlan 101
+           name GUESTS
+            private-vlan isolated
+          !
+          vlan 102
+           name FINANCE
+            private-vlan community
+          !
+          vlan 103
+           name HR
+            private-vlan community
+          !
+          !
+          !
+          !
+          !
+          interface Ethernet0/0
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 666
+           switchport trunk allowed vlan 100-102
+           switchport mode trunk
+          !
+          interface Ethernet0/1
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 666
+           switchport trunk allowed vlan 60,100,102,103
+           switchport mode trunk
+          !
+          interface Ethernet0/2
+           switchport private-vlan mapping 100 101-103
+           switchport mode private-vlan promiscuous
+          !
+          interface Ethernet0/3
+          !
+          interface Ethernet1/0
+          !
+          interface Ethernet1/1
+          !
+          interface Ethernet1/2
+          !
+          interface Ethernet1/3
+          !
+          interface Vlan60
+           ip address 192.168.60.1 255.255.255.0
+          !
+          interface Vlan100
+           ip address 192.168.100.1 255.255.255.0
+           ip local-proxy-arp
+           ip access-group PROXY_CONTROL in
+           private-vlan mapping 101-103
+          !
+          ip forward-protocol nd
+          !
+          !
+          ip http server
+          ip http secure-server
+          ip ssh bulk-mode 131072
+          !
+          ip access-list extended PROXY_CONTROL
+           10 permit ip any host 192.168.100.250
+           20 permit ip any host 192.168.100.1
+           30 permit ip host 192.168.100.250 any
+           40 permit ip 192.168.100.16 0.0.0.15 192.168.100.16 0.0.0.15
+           50 deny ip any 192.168.100.0 0.0.0.255
+           60 permit ip any any
+          no logging btrace
+          !
+          !
+          !
+          control-plane
+          !
+          !
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+           transport input ssh
+          !
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: DSW1
+    node_definition: ioll2-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -200
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: Ethernet1/0
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: Ethernet1/1
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: Ethernet1/2
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: Ethernet1/3
+        mac_address: null
+        type: physical
+        slot: 7
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 1655 bytes
+          !
+          ! Last configuration change at 11:22:56 UTC Thu Dec 17 2026
+          !
+          version 17.18
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          !
+          hostname ASW1
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          no aaa new-model
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          ip audit notify log
+          ip audit po max-events 100
+          ip cef
+          login on-success log
+          no ipv6 cef
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          vtp mode transparent
+          !
+          !
+          !
+          !
+          memory free low-watermark processor 79236
+          !
+          !
+          spanning-tree mode rapid-pvst
+          spanning-tree extend system-id
+          !
+          !
+          vlan internal allocation policy ascending
+          !
+          vlan 60
+           name KIOSK
+          !
+          vlan 100
+           name FLOOR
+            private-vlan primary
+            private-vlan association 101-103
+          !
+          vlan 101
+           name GUESTS
+            private-vlan isolated
+          !
+          vlan 102
+           name FINANCE
+            private-vlan community
+          !
+          vlan 103
+           name HR
+            private-vlan community
+          !
+          !
+          !
+          !
+          !
+          interface Ethernet0/0
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 666
+           switchport trunk allowed vlan 100-102
+           switchport mode trunk
+          !
+          interface Ethernet0/1
+           switchport private-vlan host-association 100 101
+           switchport mode private-vlan host
+          !
+          interface Ethernet0/2
+           switchport private-vlan host-association 100 101
+           switchport mode private-vlan host
+          !
+          interface Ethernet0/3
+           switchport private-vlan host-association 100 102
+           switchport mode private-vlan host
+          !
+          interface Ethernet1/0
+          !
+          interface Ethernet1/1
+          !
+          interface Ethernet1/2
+          !
+          interface Ethernet1/3
+          !
+          ip forward-protocol nd
+          !
+          !
+          ip http server
+          ip http secure-server
+          ip ssh bulk-mode 131072
+          !
+          no logging btrace
+          !
+          !
+          !
+          control-plane
+          !
+          !
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+           transport input ssh
+          !
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: ASW1
+    node_definition: ioll2-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -280
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: Ethernet1/0
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: Ethernet1/1
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: Ethernet1/2
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: Ethernet1/3
+        mac_address: null
+        type: physical
+        slot: 7
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 1723 bytes
+          !
+          ! Last configuration change at 11:22:56 UTC Thu Dec 17 2026
+          !
+          version 17.18
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          !
+          hostname ASW2
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          no aaa new-model
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          ip audit notify log
+          ip audit po max-events 100
+          ip cef
+          login on-success log
+          no ipv6 cef
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          vtp mode transparent
+          !
+          !
+          !
+          !
+          memory free low-watermark processor 79236
+          !
+          !
+          spanning-tree mode rapid-pvst
+          spanning-tree extend system-id
+          !
+          !
+          vlan internal allocation policy ascending
+          !
+          vlan 60
+           name KIOSK
+          !
+          vlan 100
+           name FLOOR
+            private-vlan primary
+            private-vlan association 101-103
+          !
+          vlan 101
+           name GUESTS
+            private-vlan isolated
+          !
+          vlan 102
+           name FINANCE
+            private-vlan community
+          !
+          vlan 103
+           name HR
+            private-vlan community
+          !
+          !
+          !
+          !
+          !
+          interface Ethernet0/0
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 666
+           switchport trunk allowed vlan 60,100,102,103
+           switchport mode trunk
+          !
+          interface Ethernet0/1
+           switchport private-vlan host-association 100 102
+           switchport mode private-vlan host
+          !
+          interface Ethernet0/2
+           switchport private-vlan host-association 100 103
+           switchport mode private-vlan host
+          !
+          interface Ethernet0/3
+           switchport access vlan 60
+           switchport mode access
+           switchport protected
+          !
+          interface Ethernet1/0
+           switchport access vlan 60
+           switchport mode access
+           switchport protected
+          !
+          interface Ethernet1/1
+          !
+          interface Ethernet1/2
+          !
+          interface Ethernet1/3
+          !
+          ip forward-protocol nd
+          !
+          !
+          ip http server
+          ip http secure-server
+          ip ssh bulk-mode 131072
+          !
+          no logging btrace
+          !
+          !
+          !
+          control-plane
+          !
+          !
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+           transport input ssh
+          !
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: ASW2
+    node_definition: ioll2-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 280
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: Ethernet1/0
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: Ethernet1/1
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: Ethernet1/2
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: Ethernet1/3
+        mac_address: null
+        type: physical
+        slot: 7
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          sudo hostname SRV1
+          sudo ifconfig eth0 192.168.100.250 netmask 255.255.255.0
+          sudo route add -net 0.0.0.0 gw 192.168.100.1
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: SRV1
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 200
+    y: -200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          sudo hostname GUEST1
+          sudo ifconfig eth0 192.168.100.11 netmask 255.255.255.0
+          sudo route add -net 0.0.0.0 gw 192.168.100.1
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: GUEST1
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -440
+    y: 200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          sudo hostname GUEST2
+          sudo ifconfig eth0 192.168.100.12 netmask 255.255.255.0
+          sudo route add -net 0.0.0.0 gw 192.168.100.1
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: GUEST2
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -320
+    y: 200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          sudo hostname FIN1
+          sudo ifconfig eth0 192.168.100.21 netmask 255.255.255.0
+          sudo route add -net 0.0.0.0 gw 192.168.100.1
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n6
+    image_definition: null
+    label: FIN1
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: 200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          sudo hostname FIN2
+          sudo ifconfig eth0 192.168.100.22 netmask 255.255.255.0
+          sudo route add -net 0.0.0.0 gw 192.168.100.1
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n7
+    image_definition: null
+    label: FIN2
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 160
+    y: 200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          sudo hostname HR1
+          sudo ifconfig eth0 192.168.100.25 netmask 255.255.255.0
+          sudo route add -net 0.0.0.0 gw 192.168.100.1
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n8
+    image_definition: null
+    label: HR1
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 280
+    y: 200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          sudo hostname KIOSK1
+          sudo ifconfig eth0 192.168.60.11 netmask 255.255.255.0
+          sudo route add -net 0.0.0.0 gw 192.168.60.1
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n9
+    image_definition: null
+    label: KIOSK1
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 400
+    y: 200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          sudo hostname KIOSK2
+          sudo ifconfig eth0 192.168.60.12 netmask 255.255.255.0
+          sudo route add -net 0.0.0.0 gw 192.168.60.1
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n10
+    image_definition: null
+    label: KIOSK2
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 520
+    y: 200
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n0
+    n2: n1
+    i1: i1
+    i2: i1
+    conditioning: {}
+    label: DSW1-Ethernet0/0<->ASW1-Ethernet0/0
+  - id: l1
+    n1: n0
+    n2: n2
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: DSW1-Ethernet0/1<->ASW2-Ethernet0/0
+  - id: l2
+    n1: n0
+    n2: n3
+    i1: i3
+    i2: i0
+    conditioning: {}
+    label: DSW1-Ethernet0/2<->SRV1-eth0
+  - id: l3
+    n1: n1
+    n2: n4
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: ASW1-Ethernet0/1<->GUEST1-eth0
+  - id: l4
+    n1: n1
+    n2: n5
+    i1: i3
+    i2: i0
+    conditioning: {}
+    label: ASW1-Ethernet0/2<->GUEST2-eth0
+  - id: l5
+    n1: n1
+    n2: n6
+    i1: i4
+    i2: i0
+    conditioning: {}
+    label: ASW1-Ethernet0/3<->FIN1-eth0
+  - id: l6
+    n1: n2
+    n2: n7
+    i1: i2
+    i2: i0
+    conditioning: {}
+    label: ASW2-Ethernet0/1<->FIN2-eth0
+  - id: l7
+    n1: n2
+    n2: n8
+    i1: i3
+    i2: i0
+    conditioning: {}
+    label: ASW2-Ethernet0/2<->HR1-eth0
+  - id: l8
+    n1: n2
+    n2: n9
+    i1: i4
+    i2: i0
+    conditioning: {}
+    label: ASW2-Ethernet0/3<->KIOSK1-eth0
+  - id: l9
+    n1: n2
+    n2: n10
+    i1: i5
+    i2: i0
+    conditioning: {}
+    label: ASW2-Ethernet1/0<->KIOSK2-eth0
+lab:
+  description: ''
+  notes: ''
+  title: 'CCNP Lab 40: Private VLANs and Protected Ports'
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1
