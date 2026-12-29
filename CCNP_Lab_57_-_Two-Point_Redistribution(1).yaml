@@ -1,0 +1,2010 @@
+annotations: []
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 4182 bytes
+          !
+          ! Last configuration change at 18:18:46 UTC Mon Dec 28 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          !
+          hostname R1
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface Loopback0
+           ip address 1.1.1.1 255.255.255.255
+          !
+          interface Loopback1
+           description LAN 1
+           ip address 192.168.1.1 255.255.255.0
+           ipv6 address 2001:DB8:1::1/64
+          !
+          interface Loopback2
+           description Legacy network, redistributed into EIGRP
+           ip address 172.16.1.1 255.255.255.0
+          !
+          interface GigabitEthernet0/0
+           description to R2
+           ip address 10.1.2.1 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::1 link-local
+           ipv6 address 2001:DB8:12::1/64
+          !
+          interface GigabitEthernet0/1
+           description to R3
+           ip address 10.1.3.1 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::1 link-local
+           ipv6 address 2001:DB8:13::1/64
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          !
+          router eigrp 100
+           network 1.1.1.1 0.0.0.0
+           network 10.1.2.0 0.0.0.255
+           network 10.1.3.0 0.0.0.255
+           network 192.168.1.0
+           redistribute connected route-map LEGACY
+           eigrp router-id 1.1.1.1
+          !
+          !
+          router eigrp V6
+           !
+           address-family ipv6 unicast autonomous-system 100
+            !
+            af-interface default
+             shutdown
+            exit-af-interface
+            !
+            af-interface Loopback1
+             no shutdown
+            exit-af-interface
+            !
+            af-interface GigabitEthernet0/0
+             no shutdown
+            exit-af-interface
+            !
+            af-interface GigabitEthernet0/1
+             no shutdown
+            exit-af-interface
+            !
+            topology base
+            exit-af-topology
+            eigrp router-id 1.1.1.1
+           exit-address-family
+          !
+          ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          ipv6 ioam timestamp
+          !
+          route-map LEGACY permit 10
+           match interface Loopback2
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+           transport input none
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: R1
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -400
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 4878 bytes
+          !
+          ! Last configuration change at 18:18:46 UTC Mon Dec 28 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          !
+          hostname R2
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface Loopback0
+           ip address 2.2.2.2 255.255.255.255
+          !
+          interface GigabitEthernet0/0
+           description to R1
+           ip address 10.1.2.2 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::2 link-local
+           ipv6 address 2001:DB8:12::2/64
+          !
+          interface GigabitEthernet0/1
+           description to R4
+           ip address 10.2.4.2 255.255.255.0
+           ip ospf network point-to-point
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::2 link-local
+           ipv6 address 2001:DB8:24::2/64
+           ospfv3 network point-to-point
+           ospfv3 1 ipv6 area 0
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          !
+          router eigrp 100
+           network 10.1.2.0 0.0.0.255
+           redistribute ospf 1 metric 1000000 10 255 1 1500 route-map OSPF_TO_EIGRP
+           eigrp router-id 2.2.2.2
+          !
+          !
+          router eigrp V6
+           !
+           address-family ipv6 unicast autonomous-system 100
+            !
+            af-interface default
+             shutdown
+            exit-af-interface
+            !
+            af-interface GigabitEthernet0/0
+             no shutdown
+            exit-af-interface
+            !
+            topology base
+             redistribute ospf 1 metric 1000000 10 255 1 1500 route-map OSPFv3_TO_EIGRPv6 include-connected
+            exit-af-topology
+            eigrp router-id 2.2.2.2
+           exit-address-family
+          !
+          router ospfv3 1
+           router-id 2.2.2.2
+           !
+           address-family ipv6 unicast
+            redistribute eigrp 100 route-map EIGRPv6_TO_OSPFv3 include-connected
+           exit-address-family
+          !
+          router ospf 1
+           router-id 2.2.2.2
+           redistribute eigrp 100 subnets route-map EIGRP_TO_OSPF
+           network 2.2.2.2 0.0.0.0 area 0
+           network 10.2.4.0 0.0.0.255 area 0
+           distance ospf external 171
+          !
+          ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          !
+          ip prefix-list LAN4 seq 5 permit 192.168.4.0/24
+          !
+          ip prefix-list LAN8 seq 5 permit 192.168.8.0/24
+          ipv6 ioam timestamp
+          !
+          route-map OSPF_TO_EIGRP deny 10
+           match tag 100
+          !
+          route-map OSPF_TO_EIGRP permit 15
+           match ip address prefix-list LAN4 LAN8
+           set metric 10000000 1 255 1 1500
+           set tag 1
+          !
+          route-map OSPF_TO_EIGRP permit 20
+           set tag 1
+          !
+          route-map EIGRP_TO_OSPF deny 10
+           match tag 1
+          !
+          route-map EIGRP_TO_OSPF permit 20
+           set tag 100
+          !
+          route-map EIGRPv6_TO_OSPFv3 deny 10
+           match tag 110
+          !
+          route-map EIGRPv6_TO_OSPFv3 permit 20
+           set tag 90
+          !
+          route-map OSPFv3_TO_EIGRPv6 deny 10
+           match tag 90
+          !
+          route-map OSPFv3_TO_EIGRPv6 permit 20
+           set tag 110
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+           transport input none
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: R2
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: -140
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 4822 bytes
+          !
+          ! Last configuration change at 18:18:46 UTC Mon Dec 28 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          !
+          hostname R3
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface Loopback0
+           ip address 3.3.3.3 255.255.255.255
+          !
+          interface GigabitEthernet0/0
+           description to R1
+           ip address 10.1.3.3 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::3 link-local
+           ipv6 address 2001:DB8:13::3/64
+          !
+          interface GigabitEthernet0/1
+           description to R5
+           ip address 10.3.5.3 255.255.255.0
+           ip ospf network point-to-point
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::3 link-local
+           ipv6 address 2001:DB8:35::3/64
+           ospfv3 network point-to-point
+           ospfv3 1 ipv6 area 0
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          !
+          router eigrp 100
+           network 10.1.3.0 0.0.0.255
+           redistribute ospf 1 metric 1000000 10 255 1 1500 route-map OSPF_TO_EIGRP
+           eigrp router-id 3.3.3.3
+          !
+          !
+          router eigrp V6
+           !
+           address-family ipv6 unicast autonomous-system 100
+            !
+            af-interface default
+             shutdown
+            exit-af-interface
+            !
+            af-interface GigabitEthernet0/0
+             no shutdown
+            exit-af-interface
+            !
+            topology base
+             redistribute ospf 1 metric 1000000 10 255 1 1500 route-map OSPFv3_TO_EIGRPv6 include-connected
+            exit-af-topology
+            eigrp router-id 3.3.3.3
+           exit-address-family
+          !
+          router ospfv3 1
+           router-id 3.3.3.3
+           !
+           address-family ipv6 unicast
+            redistribute eigrp 100 route-map EIGRPv6_TO_OSPFv3 include-connected
+           exit-address-family
+          !
+          router ospf 1
+           router-id 3.3.3.3
+           redistribute eigrp 100 subnets route-map EIGRP_TO_OSPF
+           network 3.3.3.3 0.0.0.0 area 0
+           network 10.3.5.0 0.0.0.255 area 0
+           distance ospf external 171
+          !
+          ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          !
+          ip prefix-list LAN5 seq 5 permit 192.168.5.0/24
+          ipv6 ioam timestamp
+          !
+          route-map OSPF_TO_EIGRP deny 10
+           match tag 100
+          !
+          route-map OSPF_TO_EIGRP permit 15
+           match ip address prefix-list LAN5
+           set metric 1000000 1 255 1 1500
+           set tag 1
+          !
+          route-map OSPF_TO_EIGRP permit 20
+           set tag 1
+          !
+          route-map EIGRP_TO_OSPF deny 10
+           match tag 1
+          !
+          route-map EIGRP_TO_OSPF permit 20
+           set tag 100
+          !
+          route-map EIGRPv6_TO_OSPFv3 deny 10
+           match tag 110
+          !
+          route-map EIGRPv6_TO_OSPFv3 permit 20
+           set tag 90
+          !
+          route-map OSPFv3_TO_EIGRPv6 deny 10
+           match tag 90
+          !
+          route-map OSPFv3_TO_EIGRPv6 permit 20
+           set tag 110
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+           transport input none
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: R3
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -200
+    y: 140
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 4011 bytes
+          !
+          ! Last configuration change at 18:18:46 UTC Mon Dec 28 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          !
+          hostname R4
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface Loopback0
+           ip address 4.4.4.4 255.255.255.255
+          !
+          interface Loopback1
+           description LAN 4
+           ip address 192.168.4.1 255.255.255.0
+           ip ospf network point-to-point
+           ipv6 address 2001:DB8:4::1/64
+           ospfv3 network point-to-point
+           ospfv3 1 ipv6 area 0
+          !
+          interface GigabitEthernet0/0
+           description to R2
+           ip address 10.2.4.4 255.255.255.0
+           ip ospf network point-to-point
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::4 link-local
+           ipv6 address 2001:DB8:24::4/64
+           ospfv3 network point-to-point
+           ospfv3 1 ipv6 area 0
+          !
+          interface GigabitEthernet0/1
+           description to R6
+           ip address 10.4.6.4 255.255.255.0
+           ip ospf network point-to-point
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/2
+           description to R5
+           ip address 10.4.5.4 255.255.255.0
+           ip ospf network point-to-point
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::4 link-local
+           ipv6 address 2001:DB8:45::4/64
+           ospfv3 network point-to-point
+           ospfv3 1 ipv6 area 0
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          router ospfv3 1
+           router-id 4.4.4.4
+           !
+           address-family ipv6 unicast
+           exit-address-family
+          !
+          router ospf 1
+           router-id 4.4.4.4
+           network 4.4.4.4 0.0.0.0 area 0
+           network 10.2.4.0 0.0.0.255 area 0
+           network 10.4.5.0 0.0.0.255 area 0
+           network 10.4.6.0 0.0.0.255 area 0
+           network 192.168.4.0 0.0.0.255 area 0
+          !
+          ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          ipv6 ioam timestamp
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+           transport input none
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: R4
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -140
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 4011 bytes
+          !
+          ! Last configuration change at 18:18:46 UTC Mon Dec 28 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          !
+          hostname R5
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip cef
+          ipv6 unicast-routing
+          ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface Loopback0
+           ip address 5.5.5.5 255.255.255.255
+          !
+          interface Loopback1
+           description LAN 5
+           ip address 192.168.5.1 255.255.255.0
+           ip ospf network point-to-point
+           ipv6 address 2001:DB8:5::1/64
+           ospfv3 network point-to-point
+           ospfv3 1 ipv6 area 0
+          !
+          interface GigabitEthernet0/0
+           description to R3
+           ip address 10.3.5.5 255.255.255.0
+           ip ospf network point-to-point
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::5 link-local
+           ipv6 address 2001:DB8:35::5/64
+           ospfv3 network point-to-point
+           ospfv3 1 ipv6 area 0
+          !
+          interface GigabitEthernet0/1
+           description to R7
+           ip address 10.5.7.5 255.255.255.0
+           ip ospf network point-to-point
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/2
+           description to R4
+           ip address 10.4.5.5 255.255.255.0
+           ip ospf network point-to-point
+           duplex auto
+           speed auto
+           media-type rj45
+           ipv6 address FE80::5 link-local
+           ipv6 address 2001:DB8:45::5/64
+           ospfv3 network point-to-point
+           ospfv3 1 ipv6 area 0
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          router ospfv3 1
+           router-id 5.5.5.5
+           !
+           address-family ipv6 unicast
+           exit-address-family
+          !
+          router ospf 1
+           router-id 5.5.5.5
+           network 5.5.5.5 0.0.0.0 area 0
+           network 10.3.5.0 0.0.0.255 area 0
+           network 10.4.5.0 0.0.0.255 area 0
+           network 10.5.7.0 0.0.0.255 area 0
+           network 192.168.5.0 0.0.0.255 area 0
+          !
+          ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          ipv6 ioam timestamp
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+           transport input none
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: R5
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: 140
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 4200 bytes
+          !
+          ! Last configuration change at 18:18:46 UTC Mon Dec 28 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          !
+          hostname R6
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip cef
+          no ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface Loopback0
+           ip address 6.6.6.6 255.255.255.255
+          !
+          interface GigabitEthernet0/0
+           description to R8
+           ip address 10.6.8.6 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/1
+           description to R4
+           ip address 10.4.6.6 255.255.255.0
+           ip ospf network point-to-point
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          router ospf 1
+           router-id 6.6.6.6
+           redistribute bgp 65000 subnets route-map BGP_TO_OSPF
+           network 6.6.6.6 0.0.0.0 area 0
+           network 10.4.6.0 0.0.0.255 area 0
+          !
+          router bgp 65000
+           bgp router-id 6.6.6.6
+           bgp log-neighbor-changes
+           neighbor 10.6.8.8 remote-as 65008
+           !
+           address-family ipv4
+            redistribute ospf 1 match internal external 1 external 2 route-map OSPF_TO_BGP
+            neighbor 10.6.8.8 activate
+           exit-address-family
+          !
+          ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          !
+          ip prefix-list 172 seq 5 permit 172.16.1.0/24
+          !
+          ip prefix-list LAN1 seq 5 permit 192.168.1.0/24
+          !
+          ip prefix-list LAN4 seq 5 permit 192.168.4.0/24
+          !
+          ip prefix-list LAN5 seq 5 permit 192.168.5.0/24
+          !
+          ip prefix-list LAN8 seq 5 permit 192.168.8.0/24
+          ipv6 ioam timestamp
+          !
+          route-map OSPF_TO_BGP deny 10
+           match tag 65000
+          !
+          route-map OSPF_TO_BGP permit 15
+           match ip address prefix-list LAN5
+           set metric 1000
+           set tag 1
+          !
+          route-map OSPF_TO_BGP permit 20
+           match ip address prefix-list 172 LAN1 LAN4 LAN5
+           set tag 1
+          !
+          route-map BGP_TO_OSPF deny 10
+           match tag 1
+          !
+          route-map BGP_TO_OSPF permit 20
+           match ip address prefix-list LAN8
+           set tag 65000
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+           transport input none
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: R6
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 200
+    y: -140
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 4209 bytes
+          !
+          ! Last configuration change at 18:18:46 UTC Mon Dec 28 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          !
+          hostname R7
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip cef
+          no ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface Loopback0
+           ip address 7.7.7.7 255.255.255.255
+          !
+          interface GigabitEthernet0/0
+           description to R8
+           ip address 10.7.8.7 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/1
+           description to R5
+           ip address 10.5.7.7 255.255.255.0
+           ip ospf network point-to-point
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          router ospf 1
+           router-id 7.7.7.7
+           redistribute bgp 65000 subnets route-map BGP_TO_OSPF
+           network 7.7.7.7 0.0.0.0 area 0
+           network 10.5.7.0 0.0.0.255 area 0
+          !
+          router bgp 65000
+           bgp router-id 7.7.7.7
+           bgp log-neighbor-changes
+           neighbor 10.7.8.8 remote-as 65008
+           !
+           address-family ipv4
+            redistribute ospf 1 match internal external 1 external 2 route-map OSPF_TO_BGP
+            neighbor 10.7.8.8 activate
+           exit-address-family
+          !
+          ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          !
+          ip prefix-list 172 seq 5 permit 172.16.1.0/24
+          !
+          ip prefix-list LAN1 seq 5 permit 192.168.1.0/24
+          !
+          ip prefix-list LAN4 seq 5 permit 192.168.4.0/24
+          !
+          ip prefix-list LAN5 seq 5 permit 192.168.5.0/24
+          !
+          ip prefix-list LAN8 seq 5 permit 192.168.8.0/24
+          ipv6 ioam timestamp
+          !
+          route-map BGP_TO_OSPF deny 10
+           match tag 1
+          !
+          route-map BGP_TO_OSPF permit 20
+           match ip address prefix-list LAN8
+           set tag 65000
+          !
+          route-map OSPF_TO_BGP deny 10
+           match tag 65000
+          !
+          route-map OSPF_TO_BGP permit 15
+           match ip address prefix-list LAN1 LAN4 172
+           set metric 1000
+           set tag 1
+          !
+          route-map OSPF_TO_BGP permit 20
+           match ip address prefix-list 172 LAN1 LAN4 LAN5
+           set tag 1
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+           transport input none
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n6
+    image_definition: null
+    label: R7
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 200
+    y: 140
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 3413 bytes
+          !
+          ! Last configuration change at 18:18:46 UTC Mon Dec 28 2026
+          !
+          version 15.9
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          !
+          hostname R8
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          !
+          no aaa new-model
+          !
+          !
+          !
+          mmi polling-interval 60
+          no mmi auto-configure
+          no mmi pvc
+          mmi snmp-timeout 180
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          no ip domain lookup
+          ip cef
+          no ipv6 cef
+          !
+          multilink bundle-name authenticated
+          !
+          !
+          !
+          !
+          !
+          redundancy
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface Loopback0
+           ip address 8.8.8.8 255.255.255.255
+          !
+          interface Loopback1
+           description LAN 8
+           ip address 192.168.8.1 255.255.255.0
+          !
+          interface GigabitEthernet0/0
+           description to R6
+           ip address 10.6.8.8 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/1
+           description to R7
+           ip address 10.7.8.8 255.255.255.0
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/2
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          interface GigabitEthernet0/3
+           no ip address
+           shutdown
+           duplex auto
+           speed auto
+           media-type rj45
+          !
+          router bgp 65008
+           bgp router-id 8.8.8.8
+           bgp log-neighbor-changes
+           network 8.8.8.8 mask 255.255.255.255
+           network 192.168.8.0
+           neighbor 10.6.8.6 remote-as 65000
+           neighbor 10.7.8.7 remote-as 65000
+          !
+          ip forward-protocol nd
+          !
+          !
+          no ip http server
+          no ip http secure-server
+          !
+          ipv6 ioam timestamp
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner incoming ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          banner login ^C
+          **************************************************************************
+          * IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+          * education. IOSv is provided as-is and is not supported by Cisco's      *
+          * Technical Advisory Center. Any use or disclosure, in whole or in part, *
+          * of the IOSv Software or Documentation to any third party for any       *
+          * purposes is expressly prohibited except as otherwise authorized by     *
+          * Cisco in writing.                                                      *
+          **************************************************************************^C
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+           transport input none
+          !
+          no scheduler allocate
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n7
+    image_definition: null
+    label: R8
+    node_definition: iosv
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 400
+    y: 0
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+links:
+  - id: l0
+    n1: n0
+    n2: n1
+    i1: i1
+    i2: i1
+    conditioning: {}
+    label: R1-GigabitEthernet0/0<->R2-GigabitEthernet0/0
+  - id: l1
+    n1: n0
+    n2: n2
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: R1-GigabitEthernet0/1<->R3-GigabitEthernet0/0
+  - id: l2
+    n1: n1
+    n2: n3
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: R2-GigabitEthernet0/1<->R4-GigabitEthernet0/0
+  - id: l3
+    n1: n2
+    n2: n4
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: R3-GigabitEthernet0/1<->R5-GigabitEthernet0/0
+  - id: l4
+    n1: n3
+    n2: n4
+    i1: i3
+    i2: i3
+    conditioning: {}
+    label: R4-GigabitEthernet0/2<->R5-GigabitEthernet0/2
+  - id: l5
+    n1: n3
+    n2: n5
+    i1: i2
+    i2: i2
+    conditioning: {}
+    label: R4-GigabitEthernet0/1<->R6-GigabitEthernet0/1
+  - id: l6
+    n1: n4
+    n2: n6
+    i1: i2
+    i2: i2
+    conditioning: {}
+    label: R5-GigabitEthernet0/1<->R7-GigabitEthernet0/1
+  - id: l7
+    n1: n5
+    n2: n7
+    i1: i1
+    i2: i1
+    conditioning: {}
+    label: R6-GigabitEthernet0/0<->R8-GigabitEthernet0/0
+  - id: l8
+    n1: n6
+    n2: n7
+    i1: i1
+    i2: i2
+    conditioning: {}
+    label: R7-GigabitEthernet0/0<->R8-GigabitEthernet0/1
+lab:
+  description: ''
+  notes: ''
+  title: CCNP Lab 57 - Two-Point Redistribution
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.1
